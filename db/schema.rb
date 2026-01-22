@@ -10,7 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_20_111726) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_21_100035) do
+  create_table "authors", force: :cascade do |t|
+    t.integer "age"
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "books", force: :cascade do |t|
+    t.integer "author_id", null: false
+    t.datetime "created_at", null: false
+    t.string "name"
+    t.integer "pages"
+    t.datetime "updated_at", null: false
+    t.index ["author_id"], name: "index_books_on_author_id"
+  end
+
   create_table "captions", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -30,6 +46,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_20_111726) do
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
+  create_table "students", force: :cascade do |t|
+    t.integer "age"
+    t.datetime "created_at", null: false
+    t.string "location"
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email"
@@ -40,6 +64,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_20_111726) do
     t.string "username"
   end
 
+  add_foreign_key "books", "authors"
   add_foreign_key "captions", "users"
   add_foreign_key "posts", "users"
 end

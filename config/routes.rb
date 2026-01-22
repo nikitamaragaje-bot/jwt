@@ -10,4 +10,10 @@ Rails.application.routes.draw do
   resources :users
   resources :posts
   post "/auth", to: "authentication#login"
+  resources :authors do
+    member do
+      post 'book_create'
+    end
+  end
+  resources :books
 end
